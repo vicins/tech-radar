@@ -1,3 +1,4 @@
+YAML
 name: Daily Tech Radar
 
 "on":
@@ -10,15 +11,19 @@ permissions:
   pages: write
   id-token: write
 
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Kodu Cek
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Python Kur
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -26,7 +31,7 @@ jobs:
         run: python tech_radar.py --once
 
       - name: GitHub Pages Icin Hazirla
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: ./tech_dashboard
 
