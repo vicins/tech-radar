@@ -1,8 +1,8 @@
-YAML
 name: Daily Tech Radar
-on:
+
+"on":
   schedule:
-    - cron: '30 5 * * *'
+    - cron: "30 5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -14,15 +14,21 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Kodu Cek
+        uses: actions/checkout@v4
+
+      - name: Python Kur
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
+
       - name: Siteleri Tara ve HTML Uret
         run: python tech_radar.py --once
+
       - name: GitHub Pages Icin Hazirla
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./tech_dashboard
+
       - name: Yayina Al
         uses: actions/deploy-pages@v4
