@@ -19,40 +19,34 @@ REFRESH_INTERVAL_HOURS = 24
 OUTPUT_DIR = Path("tech_dashboard")
 CACHE_FILE = OUTPUT_DIR / "news_cache.json"
 HTML_FILE = OUTPUT_DIR / "index.html"
-MAX_ITEMS_PER_SOURCE = 10
+MAX_ITEMS_PER_SOURCE = 12
 
-# Kategorize Edilmiş Teknoloji, AI, Datacenter ve GPU Kaynakları
+# Yalnızca Seçilen 17 Özel Kaynak ve 4 Kategori
 SOURCES = [
-    # --- AI DÜNYASI ---
-    {"name": "OpenAI News", "url": "https://openai.com/news/rss.xml", "category": "AI", "color": "#10a37f"},
-    {"name": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml", "category": "AI", "color": "#4285f4"},
-    {"name": "Hugging Face", "url": "https://huggingface.co/blog/feed.xml", "category": "AI", "color": "#eab308"},
-    {"name": "NVIDIA AI Blog", "url": "https://blogs.nvidia.com/feed/", "category": "AI", "color": "#76b900"},
+    # --- VERİ MERKEZİ & SUNUCU ---
+    {"name": "ServeTheHome", "url": "https://www.servethehome.com/feed/", "category": "Veri Merkezi & Sunucu", "color": "#0284c7"},
+    {"name": "Blocks and Files", "url": "https://blocksandfiles.com/feed/", "category": "Veri Merkezi & Sunucu", "color": "#0ea5e9"},
+    {"name": "The Next Platform", "url": "https://www.nextplatform.com/feed/", "category": "Veri Merkezi & Sunucu", "color": "#2563eb"},
+    {"name": "Data Center Dynamics", "url": "https://www.datacenterdynamics.com/en/rss/", "category": "Veri Merkezi & Sunucu", "color": "#4f46e5"},
+    {"name": "Data Center Knowledge", "url": "https://www.datacenterknowledge.com/rss.xml", "category": "Veri Merkezi & Sunucu", "color": "#0891b2"},
 
-    # --- DATACENTER & SUNUCU ALTYAPISI ---
-    {"name": "ServeTheHome", "url": "https://www.servethehome.com/feed/", "category": "Datacenter", "color": "#0ea5e9"},
-    {"name": "Data Center Dynamics", "url": "https://www.datacenterdynamics.com/en/rss/", "category": "Datacenter", "color": "#0284c7"},
-    {"name": "Data Center Knowledge", "url": "https://www.datacenterknowledge.com/rss.xml", "category": "Datacenter", "color": "#2563eb"},
-    {"name": "HPCwire", "url": "https://www.hpcwire.com/feed/", "category": "Datacenter", "color": "#6366f1"},
+    # --- SİLİKON & MİMARİ ---
+    {"name": "TechPowerUp (Haberler)", "url": "https://www.techpowerup.com/rss/news", "category": "Silikon & Mimari", "color": "#e11d48"},
+    {"name": "TechPowerUp (İncelemeler)", "url": "https://www.techpowerup.com/rss/reviews", "category": "Silikon & Mimari", "color": "#be123c"},
+    {"name": "Chips and Cheese", "url": "https://chipsandcheese.com/feed/", "category": "Silikon & Mimari", "color": "#d97706"},
+    {"name": "VideoCardz", "url": "https://videocardz.com/rss-feed", "category": "Silikon & Mimari", "color": "#dc2626"},
+    {"name": "Tom's Hardware", "url": "https://www.tomshardware.com/feeds/all", "category": "Silikon & Mimari", "color": "#ea580c"},
+    {"name": "Phoronix", "url": "https://www.phoronix.com/phoronix-rss.php", "category": "Silikon & Mimari", "color": "#9333ea"},
 
-    # --- GPU KARTLARI & DONANIM ---
-    {"name": "NVIDIA Dev (GPU)", "url": "https://developer.nvidia.com/blog/feed/", "category": "GPU", "color": "#65a30d"},
-    {"name": "VideoCardz", "url": "https://videocardz.com/rss-feed", "category": "GPU", "color": "#dc2626"},
-    {"name": "TechPowerUp", "url": "https://www.techpowerup.com/rss/news", "category": "GPU", "color": "#e11d48"},
-    {"name": "Tom's Hardware", "url": "https://www.tomshardware.com/feeds/rss2/all.xml", "category": "GPU", "color": "#be123c"},
-    {"name": "Wccftech", "url": "https://wccftech.com/feed/", "category": "GPU", "color": "#f97316"},
-
-    # --- GENEL GLOBAL TEKNOLOJİ ---
-    {"name": "MIT Tech Review", "url": "https://www.technologyreview.com/feed/", "category": "Global", "color": "#ef4444"},
-    {"name": "TechCrunch", "url": "https://techcrunch.com/feed/", "category": "Global", "color": "#10b981"},
-    {"name": "The Verge", "url": "https://www.theverge.com/rss/index.xml", "category": "Global", "color": "#8b5cf6"},
-    {"name": "Ars Technica", "url": "https://feeds.arstechnica.com/arstechnica/index", "category": "Global", "color": "#d97706"},
-    {"name": "Hacker News", "url": "https://news.ycombinator.com/rss", "category": "Global", "color": "#f59e0b"},
+    # --- ÜRETİCİ BLOGLARI ---
+    {"name": "NVIDIA Technical Blog", "url": "https://developer.nvidia.com/blog/feed/", "category": "Üretici Blogları", "color": "#65a30d"},
+    {"name": "Cisco Data Center Blog", "url": "https://blogs.cisco.com/datacenter/feed", "category": "Üretici Blogları", "color": "#0d9488"},
+    {"name": "Oracle Cloud (OCI) Blog", "url": "https://blogs.oracle.com/cloud-infrastructure/rss", "category": "Üretici Blogları", "color": "#b91c1c"},
 
     # --- TÜRKÇE KAYNAKLAR ---
-    {"name": "Webrazzi", "url": "https://webrazzi.com/feed/", "category": "TR", "color": "#ca8a04"},
-    {"name": "Technopat", "url": "https://www.technopat.net/feed/", "category": "TR", "color": "#22c55e"},
-    {"name": "ShiftDelete", "url": "https://shiftdelete.net/feed", "category": "TR", "color": "#3b82f6"},
+    {"name": "ÇözümPark", "url": "https://www.cozumpark.com/feed/", "category": "Türkçe Kaynaklar", "color": "#16a34a"},
+    {"name": "Technopat", "url": "https://www.technopat.net/feed/", "category": "Türkçe Kaynaklar", "color": "#22c55e"},
+    {"name": "DonanımHaber", "url": "https://www.donanimhaber.com/rss/tum/", "category": "Türkçe Kaynaklar", "color": "#f97316"},
 ]
 
 HEADERS = {
@@ -96,11 +90,11 @@ def parse_date(date_str: str) -> datetime.datetime:
 
 
 def fetch_single_source(source: dict) -> list:
-    """Tek bir kaynağı tarar; hem standart RSS/Atom hem de guid tabanlı akışları destekler."""
+    """Tek bir RSS/Atom kaynağını tarar ve haber nesnelerine dönüştürür."""
     items = []
     try:
         req = urllib.request.Request(source["url"], headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=14) as resp:
+        with urllib.request.urlopen(req, timeout=15) as resp:
             xml_data = resp.read()
 
         root = ET.fromstring(xml_data)
@@ -111,7 +105,6 @@ def fetch_single_source(source: dict) -> list:
             for item in rss_items[:MAX_ITEMS_PER_SOURCE]:
                 title = (item.findtext("title") or "").strip()
                 link = (item.findtext("link") or "").strip()
-                # Hugging Face gibi bazı kaynaklar URL'yi yalnızca <guid> içinde verir
                 if not link:
                     guid_text = (item.findtext("guid") or "").strip()
                     if guid_text.startswith("http"):
@@ -183,14 +176,14 @@ def fetch_single_source(source: dict) -> list:
 
 
 def build_html(payload: dict) -> str:
-    """Kategori sekmeli ve hızlı terim filtreli modern web arayüzü üretir."""
+    """Özel 4 kategoriye göre filtreleme sunan karanlık tema web arayüzü üretir."""
     json_data = json.dumps(payload, ensure_ascii=False)
     return f"""<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TechRadar — AI, Datacenter, GPU & Teknoloji Bülteni</title>
+<title>TechRadar — Veri Merkezi, Silikon & Kurumsal Teknoloji</title>
 <style>
   :root {{
     --bg: #090d16; --card: #121927; --card-hover: #192336;
@@ -198,7 +191,7 @@ def build_html(payload: dict) -> str:
   }}
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   body {{ font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 3rem; }}
-  header {{ background: rgba(18, 25, 39, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; padding: 1.1rem 1.5rem; }}
+  header {{ background: rgba(18, 25, 39, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; padding: 1.1rem 1.5rem; }}
   .container {{ max-width: 1340px; margin: 0 auto; }}
   .top-bar {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }}
   h1 {{ font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }}
@@ -223,7 +216,7 @@ def build_html(payload: dict) -> str:
   .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.15s, background 0.15s, border-color 0.15s; text-decoration: none; color: inherit; }}
   .card:hover {{ transform: translateY(-3px); background: var(--card-hover); border-color: #334155; }}
   .card-top {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; font-size: 0.76rem; gap: 0.4rem; }}
-  .badges {{ display: flex; gap: 0.4rem; align-items: center; }}
+  .badges {{ display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }}
   .badge {{ padding: 0.2rem 0.55rem; border-radius: 5px; font-weight: 600; color: #fff; }}
   .cat-tag {{ padding: 0.18rem 0.45rem; border-radius: 4px; background: #1e293b; color: #cbd5e1; font-weight: 500; }}
   .date {{ color: var(--muted); white-space: nowrap; }}
@@ -236,7 +229,7 @@ def build_html(payload: dict) -> str:
 <header>
   <div class="container">
     <div class="top-bar">
-      <h1>⚡ Tech<span>Radar</span> <small style="font-size:0.8rem;color:var(--muted);font-weight:400;">AI • Datacenter • GPU</small></h1>
+      <h1>⚡ Tech<span>Radar</span> <small style="font-size:0.8rem;color:var(--muted);font-weight:400;">Veri Merkezi • Silikon • Üreticiler</small></h1>
       <div class="meta">
         <span id="stats"></span>
         <span>Güncelleme: <strong id="updatedAt"></strong></span>
@@ -247,15 +240,16 @@ def build_html(payload: dict) -> str:
     <div class="tabs" id="categoryTabs"></div>
 
     <div class="controls">
-      <input type="search" id="searchInput" placeholder="Model, mimari, sunucu veya GPU kartı ara (örn: Blackwell, RTX, H200, sıvı soğutma)..." oninput="render()">
+      <input type="search" id="searchInput" placeholder="Mimari, sunucu, depolama veya GPU ara (örn: NVMe, Blackwell, Xeon, CXL, OCI)..." oninput="render()">
       <div class="quick-tags">
         <span>Hızlı Ara:</span>
         <button class="qtag" onclick="quickSearch('NVIDIA')">NVIDIA</button>
         <button class="qtag" onclick="quickSearch('Blackwell')">Blackwell</button>
-        <button class="qtag" onclick="quickSearch('RTX')">RTX</button>
-        <button class="qtag" onclick="quickSearch('AMD')">AMD</button>
+        <button class="qtag" onclick="quickSearch('NVMe')">NVMe</button>
+        <button class="qtag" onclick="quickSearch('CXL')">CXL</button>
+        <button class="qtag" onclick="quickSearch('EPYC')">EPYC</button>
+        <button class="qtag" onclick="quickSearch('Xeon')">Xeon</button>
         <button class="qtag" onclick="quickSearch('Cooling')">Liquid Cooling</button>
-        <button class="qtag" onclick="quickSearch('LLM')">LLM</button>
         <button class="qtag" onclick="quickSearch('')">Temizle ✕</button>
       </div>
     </div>
@@ -270,11 +264,10 @@ def build_html(payload: dict) -> str:
   const DATA = {json_data};
   const CATEGORIES = [
     {{ id: 'ALL', label: '🔥 Tümü' }},
-    {{ id: 'AI', label: '🧠 AI Dünyası' }},
-    {{ id: 'Datacenter', label: '🏢 Datacenter & HPC' }},
-    {{ id: 'GPU', label: '🎮 GPU & Donanım' }},
-    {{ id: 'Global', label: '🌍 Genel Teknoloji' }},
-    {{ id: 'TR', label: '🇹🇷 Türkçe' }}
+    {{ id: 'Veri Merkezi & Sunucu', label: '🏢 Veri Merkezi & Sunucu' }},
+    {{ id: 'Silikon & Mimari', label: '🔬 Silikon & Mimari' }},
+    {{ id: 'Üretici Blogları', label: '🏭 Üretici Blogları' }},
+    {{ id: 'Türkçe Kaynaklar', label: '🇹🇷 Türkçe Kaynaklar' }}
   ];
 
   let activeCategory = 'ALL';
@@ -384,12 +377,12 @@ def build_html(payload: dict) -> str:
 
 
 def crawl_and_generate() -> dict:
-    """21 kaynağı eşzamanlı tarar, mükerrer linkleri temizler ve web sayfasını üretir."""
-    print(f"[{datetime.datetime.now().strftime('%H:%M:%S')}] {len(SOURCES)} kaynak paralel taranıyor (AI, Datacenter, GPU, Global, TR)...")
+    """Seçili 17 kaynağı eşzamanlı tarar ve web sayfasını üretir."""
+    print(f"[{datetime.datetime.now().strftime('%H:%M:%S')}] {len(SOURCES)} özel kaynak taranıyor...")
     OUTPUT_DIR.mkdir(exist_ok=True)
 
     all_items = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as executor:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
         futures = [executor.submit(fetch_single_source, src) for src in SOURCES]
         for future in concurrent.futures.as_completed(futures):
             all_items.extend(future.result())
