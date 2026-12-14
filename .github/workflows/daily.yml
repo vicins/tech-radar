@@ -1,9 +1,8 @@
 YAML
 name: Daily Tech Radar
 on:
-  schedule:
-    - cron: '30 5 * * *'
-  workflow_dispatch:
+  schedule: [{cron: '30 5 * * *'}]
+  workflow_dispatch: {}
 permissions:
   contents: write
   pages: write
